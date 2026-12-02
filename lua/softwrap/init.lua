@@ -90,6 +90,7 @@ function M.toggle_float(width)
 	end, { buffer = buf, nowait = true, silent = true })
 
 	state.float_cleanup_id = vim.api.nvim_create_autocmd("WinClosed", {
+		pattern = tostring(state.float_win),
 		once = true,
 		callback = function()
 			if state.dim_win and vim.api.nvim_win_is_valid(state.dim_win) then
